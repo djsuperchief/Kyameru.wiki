@@ -12,7 +12,7 @@ It is currently in very Alpha stage and contains very few components but more wi
 ## Basic Overview
 ### Architecture
 
-![Image of Kyameru Component](docs/arch.png)
+![Image of Kyameru Component](https://github.com/djsuperchief/Kyameru/blob/main/docs/arch.png)
 
 #### Structure
 Kyameru is built on the Chain Of Responsibility pattern. It is built up using the three main construction objects:
@@ -27,7 +27,7 @@ The To component is also created here which in turn returns the final Builder ob
 The Builder component is responsible for injection into the DI container of .NET Core (which is in turn responsible for resolving ILogger instances) and creates an IHosted service for what is known as a Route.
 
 ### Workflow
-![Image of workflow](docs/workflow.png)
+![Image of workflow](https://github.com/djsuperchief/Kyameru/blob/main/docs/workflow.png)
 
 The workflow is fairly simple. Everything starts at the From component. This raises an OnAction event which is picked up by the From chain object that then starts the process off. The Routable message is then passed from component to component until it reaches the last To component in the chain.
 What is important is each of the declared components sit within a core Chain object responsible for handling logging, errors and passing execution to injected components during the build.

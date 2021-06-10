@@ -27,7 +27,7 @@ Header | Description | Optional
 SlackMessage | If this header is specified (in conjuction with setup header) this will be the message sent to slack | YES
 
 
-### Example 1: Standard Send Message
+### Example 1: Standard Setup
 
 ```
 Kyameru.Route.From("component:///target?Arg1=value)
@@ -37,12 +37,17 @@ Kyameru.Route.From("component:///target?Arg1=value)
 .Build(services)
 ```
 
-### Example 2: Set Message In Body
+### Example 2: Set Message In Header
 
 ```
 // Assuming message is an instance of Routable
 
 routable.SetHeader("SlackMessage", "Hello World");
+```
+
+### Example 3: Set Message In Body
+```
+routable.SetBody<string>("Hello World");
 ```
 
 Note that the slack target does not include the prefix of 'https://hooks.slack.com/services/'
